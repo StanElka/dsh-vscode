@@ -1,6 +1,6 @@
 /** Exact-model image admission diagnostics over the existing native ACP wire. */
 import { randomUUID, createHash } from 'node:crypto';
-import { ACP_TARGET_VERSION } from './runtime.js';
+import { acpVersionSupported } from './runtime.js';
 export const IMAGE_CAPABILITIES_METHOD = 'dsh-door/images/capabilities';
 export const IMAGE_READ_METHOD = 'dsh-door/images/read';
 const MEDIA_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
@@ -49,7 +49,7 @@ export async function resolveImageCapabilities(state, sessionId, { signal } = {}
   const base = { ...(route ? { provider: route.provider, model: route.model } : {}), ...(tools ? { tools } : {}) };
   const unsupported = (reason, extra = {}) => ({ ...base, ...extra, input: false, mode: 'unsupported', reason });
   if (!route) return unsupported('model-route-unresolved');
-  if (state.imageRuntimeVersion !== ACP_TARGET_VERSION) return unsupported('acp-image-unsupported');
+  if (!acpVersionSupported(state.imageRuntimeVersion)) return unsupported('acp-image-unsupported');
   const attachments = state.imageAttachments;
   const limits = limitsOf(attachments);
   if (!limits || typeof attachments.saveImages !== 'function' || typeof attachments.readImage !== 'function') return unsupported('attachment-service-unavailable');

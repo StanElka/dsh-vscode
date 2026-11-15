@@ -50,10 +50,10 @@ const redacted = safeObject({ apiKey: 'must-hide', nested: { path: path.join(os.
 assert(!JSON.stringify(redacted).includes('must-hide'));
 assert(!JSON.stringify(redacted).includes(os.homedir()));
 const current = versions();
-assert.equal(current.peer, '0.2.2-rc.1');
-for (const old of ['0.1.5-rc.2','0.2.0-rc.1','0.2.0-rc.2','0.2.1-alpha.1','0.2.1-rc.2']) assert(!semver.satisfies(old, current.peer), '旧内核不得重新进入支持范围');
-assert(semver.satisfies('0.2.2-rc.1', current.peer), 'rc.1 适配候选必须能够通过精确依赖检查');
-assert(!semver.satisfies('0.2.1-rc.4', current.peer), '未知预发布版不应自动进入支持范围');
+assert.deepEqual(current.peerVersions, ['0.2.2-rc.1', '0.2.2-rc.3'], '支持范围是已验收内核的枚举，顺序即声明顺序');
+assert.equal(current.peer, current.peerVersions.join(' || '));
+for (const old of ['0.1.5-rc.2','0.2.0-rc.1','0.2.0-rc.2','0.2.1-alpha.1','0.2.1-rc.2','0.2.1-rc.4','0.2.1-rc.5','0.2.2-rc.4']) assert(!semver.satisfies(old, current.peer), '旧内核与未验收版本不得进入支持范围');
+for (const verified of current.peerVersions) assert(semver.satisfies(verified, current.peer), `${verified} 适配候选必须能够通过依赖检查`);
 const publicResult = publicEvidence({ status: 'passed', source: { commit: 'a'.repeat(40), fingerprint: 'b'.repeat(64), path: 'PRIVATE_PATH' },
   packages: current, runtime: { version: '0.2.0-rc.2', acpVersion: '0.2.0-rc.2', distribution: 'desktop', command: 'PRIVATE_COMMAND' },
   accountsBefore: [{ ciphertextDigest: 'PRIVATE_DIGEST' }], backup: 'PRIVATE_BACKUP', error: 'PRIVATE_ERROR',
@@ -109,7 +109,9 @@ if (editorMatrix.supported?.some(entry => entry.evidence)) {
 assert.equal(editorMatrix.minimum, json(path.join(ROOT, 'packages/vscode-extension/package.json')).engines.vscode.replace(/^\^/, ''));
 if (editorMatrix.evidence) assert.equal(json(path.join(ROOT, editorMatrix.evidence)).editor, editorMatrix.minimum);
 else assert.equal(editorMatrix.status, 'pending');
-assert(matrix.versions.every(item => item.dsh === '0.2.2-rc.1'));
+// 矩阵里声明的内核必须与接入点声明的枚举一致：既不能漏，也不能多。
+const matrixKernels = [...new Set(matrix.versions.map(item => item.dsh))].sort();
+assert.deepEqual(matrixKernels, [...current.peerVersions].sort(), '兼容矩阵与接入点声明必须是同一组内核');
 for (const entry of matrix.versions) {
   assert(semver.valid(entry.dsh));
   assert(['pending', 'passed', 'failed'].includes(entry.status));

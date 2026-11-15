@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createHash } from 'node:crypto';
 import { rememberImageProtocolRequest, rememberImageProtocolResponse, resolveImageCapabilities, handleImageCapabilities, closeImageCapabilityRequests, projectHistoryImages, handleHistoryImageRead } from '../lib/kernel/images.js';
-import { ACP_TARGET_VERSION } from '../lib/kernel/runtime.js';
+import { ACP_SUPPORTED_VERSIONS } from '../lib/kernel/runtime.js';
 import { decorateLine } from '../lib/frames.js';
 import { gatePrompts } from '../lib/index.js';
 import { sessionTranscript as doorTranscript } from '../lib/history-events.js';
@@ -14,7 +14,7 @@ const attachments = { imageLimits: { maxImageBytes: 1024, maxImagesPerMessage: 4
 const tools = { schemas() { return [{ name: 'send_meme' }, { name: 'image_search' }, { name: 'generate_image' }, { name: 'read_file' }]; } };
 function stateOf() {
   const agent = { model: { current: () => ({ provider: 'p', model: 'vision' }) }, ctx: { get(name) { return name === 'tools' ? tools : undefined; } } };
-  return { imageRuntimeVersion: ACP_TARGET_VERSION, imagePromptEnabled: true, imageAttachments: attachments,
+  return { imageRuntimeVersion: ACP_SUPPORTED_VERSIONS[0], imagePromptEnabled: true, imageAttachments: attachments,
     sessions: new Set(['own']), agentsBySession: new Map([['own', agent]]),
     textLlm: { async resolveModelInfo(provider, model) { return { provider, id: model, inputModalities: ['text', 'image'] }; } } };
 }
@@ -37,6 +37,22 @@ await check('unknown metadata, text-only model and unverified runtime refuse ima
   const unknown = await resolveImageCapabilities(state, 'own');
   assert.equal(unknown.reason, 'model-capability-unavailable'); assert.ok(!JSON.stringify(unknown).includes('credentials'));
   state.imageRuntimeVersion = '0.2.0-rc.2'; assert.equal((await resolveImageCapabilities(state, 'own')).reason, 'acp-image-unsupported');
+});
+
+// 每个已验收内核都必须能查图片能力；未验收的相邻版本必须明确拒绝。
+await check('every declared kernel keeps native image admission', async () => {
+  for (const version of ACP_SUPPORTED_VERSIONS) {
+    const state = stateOf();
+    state.imageRuntimeVersion = version;
+    const result = await resolveImageCapabilities(state, 'own');
+    assert.equal(result.input, true, `${version} 应保留原生图片能力`);
+    assert.equal(result.mode, 'native');
+  }
+  for (const version of ['0.2.2-rc.4', '0.2.2', '0.2.3-rc.1']) {
+    const state = stateOf();
+    state.imageRuntimeVersion = version;
+    assert.equal((await resolveImageCapabilities(state, 'own')).reason, 'acp-image-unsupported', `${version} 必须明确拒绝`);
+  }
 });
 await check('missing services or model route do not inherit stale agent options', async () => {
   const state = stateOf(); state.imageAttachments = undefined;

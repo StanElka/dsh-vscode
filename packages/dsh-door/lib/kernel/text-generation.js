@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 
-import { ACP_TARGET_VERSION } from './runtime.js';
+import { acpVersionSupported } from './runtime.js';
 
 export const TEXT_GENERATE = 'dsh-door/text/generate';
 const fail = (message, code = -32042) => { throw Object.assign(new Error(message), { code }); };
-/** The supported ACP runtime exposes a direct stream without an Agent tool dispatcher. */
+/** Every verified ACP runtime exposes the same direct stream without an Agent tool dispatcher. */
 export function textGenerationSupported(llm, version) {
-  return version === ACP_TARGET_VERSION && typeof llm?.stream === 'function';
+  return acpVersionSupported(version) && typeof llm?.stream === 'function';
 }
 export async function generateTextOnly(llm, { prompt, provider, model, signal }) {
   if (typeof prompt !== 'string' || !prompt || Buffer.byteLength(prompt) > 256 * 1024) fail('修复请求为空或超过大小限制。', -32602);

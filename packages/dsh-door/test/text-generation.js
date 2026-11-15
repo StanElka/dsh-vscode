@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { generateTextOnly, handleTextGeneration, textGenerationSupported } from '../lib/kernel/text-generation.js';
 
-import { ACP_TARGET_VERSION } from '../lib/kernel/runtime.js';
+import { ACP_SUPPORTED_VERSIONS, acpVersionSupported } from '../lib/kernel/runtime.js';
 
 const signal = new AbortController().signal;
 let requests = 0, toolExecutions = 0;
@@ -12,11 +12,15 @@ const llm = { async *stream(options) {
   yield { type: 'finish', reason: { kind: 'stop' } };
 }, execute() { toolExecutions++; } };
 assert(!textGenerationSupported(llm, '0.2.1-rc.2'));
-assert(textGenerationSupported(llm, ACP_TARGET_VERSION));
-for (const version of ['0.2.1-rc.5', '0.2.2-rc.2', '0.2.1', undefined]) assert(!textGenerationSupported(llm, version));
+for (const version of ACP_SUPPORTED_VERSIONS) assert(textGenerationSupported(llm, version), `已声明内核 ${version} 必须提供直接生成`);
+for (const version of ['0.2.1-rc.5', '0.2.2-rc.4', '0.2.2', '0.2.3-rc.1', '0.2.1', undefined]) assert(!textGenerationSupported(llm, version));
 assert(!textGenerationSupported(llm, '0.2.0-rc.2'));
 assert(!textGenerationSupported({}, '0.2.1-rc.2'));
-assert(!textGenerationSupported({}, ACP_TARGET_VERSION));
+assert(!textGenerationSupported({}, ACP_SUPPORTED_VERSIONS[0]));
+// 未验收集合里的版本不得因相似前缀被放行：声明是枚举，不是范围。
+assert(acpVersionSupported(ACP_SUPPORTED_VERSIONS[0]));
+assert(!acpVersionSupported('0.2.2-rc.1.1'));
+assert(!acpVersionSupported('0.2.2-rc.'));
 const options = { prompt: 'suggest a repair', provider: 'fixture', model: 'fixture', signal };
 assert.deepEqual(await generateTextOnly(llm, options), { text: '{"edits":[]}', path: 'llm-direct-v1', tools: false });
 for (const chunk of [{ type: 'tool-call-delta' }, { type: 'block-start', blockType: 'tool-call' }, { type: 'block-end', block: { type: 'tool-call' } }]) {

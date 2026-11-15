@@ -122,7 +122,7 @@ async function run(options) {
     await stage('status', async () => {
       const result = await client.doorStatus();
       assert.equal(result.version, report.packages.door);
-      assert(semver.satisfies(result.runtime?.acpVersion || '', report.packages.peer), '实际 ACP 包版本不在依赖声明中');
+      assert(versions().peerVersions.includes(result.runtime?.acpVersion), '实际 ACP 包版本不在依赖声明中');
       if (runtime.acp) assert.equal(result.runtime.acpVersion, runtime.acp, 'Desktop 状态与内置 ACP 不一致');
       if (runtime.acpVersion) assert.equal(result.runtime.acpVersion, runtime.acpVersion, '状态与运行时解析的 ACP 不一致');
       // npm 的旧发行物使用依赖范围；DSH 版本不一定等于实际解析的 ACP 版本。
@@ -138,7 +138,8 @@ async function run(options) {
     });
     const sessionId = session.sessionId;
     const directText = (await client.doorStatus()).capabilities?.textGeneration;
-    const directRequired = semver.satisfies(report.runtime.acpVersion, report.packages.peer);
+    // 声明是内核枚举：只有已验收的内核才必须提供直接文本能力。
+    const directRequired = versions().peerVersions.includes(report.runtime.acpVersion);
     const assertTextRequests = (requests, model) => {
       assert(requests.length > 0, '直接生成未到达模型服务');
       for (const request of requests) {

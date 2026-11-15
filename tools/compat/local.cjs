@@ -123,7 +123,9 @@ async function local(options) {
     await client.connect();
     const status = await client.doorStatus();
     assert.equal(status.version, versions().door);
-    assert.equal(status.runtime?.acpVersion, options.dsh || versions().peer);
+    // 未显式指定内核时，实际版本必须落在已验收声明里，而不是等于某个字符串。
+    if (options.dsh) assert.equal(status.runtime?.acpVersion, options.dsh);
+    else assert(versions().peerVersions.includes(status.runtime?.acpVersion), '实际 ACP 不在已验收声明中');
     assert(status.model.ready);
     const cwd = path.join(resources.work, 'workspace'); fs.mkdirSync(cwd);
     session = new DshSession({ client }); await session.start({ cwd, preset: 'standard' });

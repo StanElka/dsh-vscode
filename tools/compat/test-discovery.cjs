@@ -17,7 +17,10 @@ const unavailable = discoveryResult(matrix, undefined, undefined, [{ source: 're
 assert.deepEqual(unavailable.matrix, discovered.matrix); assert.equal(unavailable.acquisitionIssues.length, 1);
 assert.throws(() => classifyProbe({ status: 'failed' }, true), /required/);
 
-const current = versions(), requested = '0.2.2-rc.2';
+const current = versions();
+// 探测目标必须是一个**不在**已验收声明里的内核；否则门禁不会以「范围不符」拒绝它。
+const requested = '0.2.2-rc.4';
+assert(!current.peerVersions.includes(requested), '探测夹具不能落在已验收声明里');
 const state = { commit: 'a'.repeat(40), fingerprint: 'b'.repeat(64), toolFingerprint: 'c'.repeat(64), lockFingerprint: 'd'.repeat(64) };
 const clone = value => structuredClone(value);
 function gateMessage(label = 'requirements') {
@@ -49,8 +52,9 @@ function rejected(error = gateMessage()) {
 }
 function completed() {
   const report = rejected(); delete report.error; report.status = 'passed';
-  // The runtime version and resolved ACP version are deliberately different.
-  report.runtime.acpVersion = current.peer;
+  // The runtime version and resolved ACP version are deliberately different: the
+  // candidate kernel is outside the declaration while its bundled ACP is verified.
+  report.runtime.acpVersion = current.peerVersions[0];
   report.stages = [...new Set([...REQUIRED, 'loopback-environment', 'text-generation'])].map(name => ({ name, status: 'passed' }));
   report.stages.find(item => item.name === 'package').evidence = { sha256: report.artifacts[0].sha256 };
   report.stages.find(item => item.name === 'runtime').evidence = { version: requested, distribution: 'npm', acpVersion: report.runtime.acpVersion };

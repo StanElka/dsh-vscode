@@ -13,6 +13,8 @@ async function doctor(options = {}) {
   try { runtime = resolveRuntime(options); }
   catch (error) { findings.push({ kind: 'unavailable', message: error.message }); }
   if (runtime && !semver.satisfies(runtime.version, source.peer)) findings.push({ kind: 'peer-mismatch', message: `源码范围 ${source.peer} 排除了运行时 ${runtime.version}` });
+  // ACP 声明是「已验收内核」的枚举；未验收的同版本号也单独报出来，而不是当作已支持。
+  if (runtime?.acp && !source.peerVersions.includes(runtime.acp)) findings.push({ kind: 'acp-unverified', message: `内置 ACP ${runtime.acp} 不在已验收声明 ${source.peer} 中` });
   const home = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
   const profiles = ['desktop', 'vscode-panel'].map((name) => {
     const manifest = path.join(home, 'profiles', name, 'node_modules/dsh-acp-door/package.json');

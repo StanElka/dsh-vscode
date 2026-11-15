@@ -11,7 +11,8 @@ const range = value => typeof value === 'string' ? value.trim().replace(/\s+/g, 
 function declarationRejection(error, report) {
   if (typeof error !== 'string') return false;
   const { door, peer } = report.packages, dsh = report.runtime.version;
-  if (semver.satisfies(report.runtime.acpVersion, peer)) return false;
+  const declared = String(report.packages.peer || '').split('||').map(part => part.trim()).filter(Boolean);
+  if (declared.includes(report.runtime.acpVersion)) return false;
   let valid = true, count = 0;
   let rest = error.replace(/\r\n/g, '\n').replace(/^\s*\[WARN\]\s*/gm, '');
   const message = /Plugin ([^\s]+) is incompatible with dsh ([^\s:]+):\s*(?:peerDependencies|requirements)\s*(\{[^{}]*\})\.\s+Running it may cause crashes or data loss\.\s+Update the plugin or install a plugin version compatible with this dsh runtime\.\s+To accept this risk explicitly, grant the exact-version exemption for ([^\s]+) on dsh ([^\s]+) with `dsh plugin allow-version` or the plugin manager, then retry the installation or restart dsh\.\s+Exact-version exemption: not active\./g;
@@ -70,10 +71,13 @@ function classifyProbe(report, declared = false, expected = {}) {
   const stages = report.stages, install = stages.find(stage => stage.name === 'installation');
   const names = [...REQUIRED, 'loopback-environment', 'text-generation'];
   const passed = stage => stage.status === 'passed' && !stage.error;
+  // The plugin must actually accept the kernel it was installed against; a pass
+  // with an ACP outside the verified declaration is not a candidate pass.
+  const verified = String(report.packages?.peer || '').split('||').map(part => part.trim()).filter(Boolean);
   if (report.status === 'passed' && !report.error && names.every(name => stages.some(stage => stage.name === name)) && stages.every(stage => names.includes(stage.name))
     && stages.every(stage => passed(stage) || stage.name === 'text-generation' && stage.required === false && stage.status === 'not-applicable' && !stage.error)
     && install.evidence?.installedVersion === report.packages.door
-    && semver.satisfies(report.runtime.acpVersion, report.packages.peer)
+    && verified.includes(report.runtime.acpVersion)
     && stages.find(stage => stage.name === 'status').evidence?.version === report.packages.door
     && stages.find(stage => stage.name === 'status').evidence?.runtime?.acpVersion === report.runtime.acpVersion) return 'candidate-passed';
   if (report.status !== 'failed' || stages.length !== BEFORE_INSTALL.length + 1 || !BEFORE_INSTALL.every((name, index) => stages[index].name === name && passed(stages[index]))

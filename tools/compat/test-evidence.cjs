@@ -5,14 +5,14 @@ const { validateIdentity, validateReport, validateHistoricalReport, validateRele
 const { requiredChecks, editorEvidence } = require('./editor-evidence.cjs');
 const fs = require('node:fs'), path = require('node:path');
 const { ROOT, sha256 } = require('./lib.cjs');
-const current = { panel: '1.0.0', door: '1.0.0', sdk: '1.0.0', peer: '1.0.0', vscode: '^1.90.2' };
+const current = { panel: '1.0.0', door: '1.0.0', sdk: '1.0.0', peer: '1.0.0', peerVersions: ['1.0.0'], vscode: '^1.90.2' };
 const state = { fingerprint: 'a'.repeat(64), toolFingerprint: 'b'.repeat(64), lockFingerprint: 'c'.repeat(64) };
 const base = { schemaVersion: 2, platform: 'win32', status: 'passed', packages: current, source: state, sourceStart: state, sourceEnd: state };
 const artifacts = [{ kind: 'tgz', sha256: 'd'.repeat(64) }, { kind: 'vsix', sha256: 'e'.repeat(64) }, { kind: 'sdk', sha256: 'f'.repeat(64) }];
 const report = { ...base, runtime: { version: '1.0.0', acpVersion: '1.0.0', distribution: 'npm' }, artifacts: [artifacts[0]], stages: [...REQUIRED, 'text-generation'].map(name => ({ name, status: 'passed' })) };
 const expected = { platform: 'win32', dsh: '1.0.0', distribution: 'npm', tgzSha256: artifacts[0].sha256 };
 assert.deepEqual(validateReport(report, current, state, expected), []);
-const rc3Current = { ...current, peer: '0.2.1-rc.3' };
+const rc3Current = { ...current, peer: '0.2.1-rc.3', peerVersions: ['0.2.1-rc.3'] };
 const rc3Report = { ...report, packages: rc3Current, runtime: { ...report.runtime, version: '0.2.1-rc.3', acpVersion: '0.2.1-rc.3' } };
 assert.deepEqual(validateReport(rc3Report, rc3Current, state, { ...expected, dsh: '0.2.1-rc.3' }), []);
 for (const stages of [rc3Report.stages.filter(stage => stage.name !== 'text-generation'), rc3Report.stages.map(stage => stage.name === 'text-generation' ? { ...stage, required: false, status: 'not-applicable' } : stage)]) {
