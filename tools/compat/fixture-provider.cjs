@@ -12,9 +12,11 @@ async function fixtureProvider({ reviewReport } = {}) {
     try { body = JSON.parse(raw); } catch { response.writeHead(400).end(); return; }
     requests.push(body);
     // 内核在真实用户输入之后插入运行策略和技能目录，不能将这些提示误作用户请求。
-    const lastUser = [...(body.messages || [])].reverse().find(message => message.role === 'user' &&
-      !(typeof message.content === 'string' && /^(?:Current runtime context\.|<system-reminder>|Time sampled while preparing turn)/.test(message.content)));
-    const text = typeof lastUser?.content === 'string' ? lastUser.content : JSON.stringify(lastUser?.content || '');
+    const text = (body.messages || []).filter(message => message.role === 'user').map(({ content }) => {
+      const parts = typeof content === 'string' ? [content] :
+        (Array.isArray(content) ? content.filter(part => part.type === 'text').map(part => part.text) : []);
+      return parts.filter(part => part && !/^(?:Current runtime context\.|<system-reminder>|Time sampled while preparing turn)/.test(part)).join('\n');
+    }).findLast(Boolean) || '';
     if (text.includes('COMPAT_TEXT_ERROR')) {
       response.writeHead(400, { 'Content-Type': 'application/json' });
       response.end(JSON.stringify({ error: { message: 'Compatibility fixture rejected the request', type: 'invalid_request_error' } })); return;

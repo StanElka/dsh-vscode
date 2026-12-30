@@ -50,9 +50,9 @@ const redacted = safeObject({ apiKey: 'must-hide', nested: { path: path.join(os.
 assert(!JSON.stringify(redacted).includes('must-hide'));
 assert(!JSON.stringify(redacted).includes(os.homedir()));
 const current = versions();
-assert.deepEqual(current.peerVersions, ['0.2.2-rc.1', '0.2.2-rc.3'], '支持范围是已验收内核的枚举，顺序即声明顺序');
+assert.deepEqual(current.peerVersions, ['0.2.2-rc.1', '0.2.2-rc.3', '0.2.2-rc.5', '0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.1', '0.4.0-rc.2'], '支持范围是已验收内核的枚举，顺序即声明顺序');
 assert.equal(current.peer, current.peerVersions.join(' || '));
-for (const old of ['0.1.5-rc.2','0.2.0-rc.1','0.2.0-rc.2','0.2.1-alpha.1','0.2.1-rc.2','0.2.1-rc.4','0.2.1-rc.5','0.2.2-rc.4']) assert(!semver.satisfies(old, current.peer), '旧内核与未验收版本不得进入支持范围');
+for (const old of ['0.1.5-rc.2','0.2.0-rc.1','0.2.0-rc.2','0.2.1-alpha.1','0.2.1-rc.2','0.2.1-rc.4','0.2.1-rc.5','0.2.2-rc.4','0.3.0-rc.3','0.3.0','0.4.0-alpha.1','0.4.0','0.4.1-alpha.1']) assert(!semver.satisfies(old, current.peer), '旧内核与未验收版本不得进入支持范围');
 for (const verified of current.peerVersions) assert(semver.satisfies(verified, current.peer), `${verified} 适配候选必须能够通过依赖检查`);
 const publicResult = publicEvidence({ status: 'passed', source: { commit: 'a'.repeat(40), fingerprint: 'b'.repeat(64), path: 'PRIVATE_PATH' },
   packages: current, runtime: { version: '0.2.0-rc.2', acpVersion: '0.2.0-rc.2', distribution: 'desktop', command: 'PRIVATE_COMMAND' },

@@ -6,7 +6,7 @@ export const ACP_RUNTIME_VERSION = require('@deepseek-ai/dsh-acp/package.json').
 /**
  * 此接入点只随已验收的内核接口发布；支持哪些版本以包声明为准。
  *
- * 声明写成枚举（`0.2.2-rc.1 || 0.2.2-rc.3`）而不是范围：每个候选内核都要单独完成发行验收，
+ * 每个候选内核都要单独完成发行验收，因此包声明仅列出精确版本。
  * 新版本必须显式加进声明，不能因为落在某个 `^` 范围里就自动成为支持版本。
  */
 export const ACP_SUPPORTED_RANGE =

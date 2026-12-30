@@ -77,6 +77,25 @@ add('acquisition failure', { status: 'acquisition-failed' }, 'acquisition-failed
 const acquisition = rejected(); acquisition.stages.push({ name: 'download', status: 'acquisition-failed' }); add('gate plus acquisition failure', acquisition, 'acquisition-failed');
 add('missing report', undefined); add('bare passed status', { status: 'passed' });
 add('unstructured failure', { status: 'failed', stages: [{ name: 'stream', status: 'failed' }] });
+// A published kernel can fail inside its own module graph before this project's
+// artifact is installed. That verdict only licenses "behavior was not run".
+const versionFailure = `"<NODE>" <WORK>/runtime/node_modules/@deepseek-ai/dsh/lib/bin.js --version 失败：SyntaxError: The requested module '@deepseek-ai/cordis-plugin-loader' does not provide an export named 'EntryValidationError'`;
+function kernelFailure(error = versionFailure) {
+  const report = rejected();
+  delete report.runtime; report.error = error;
+  report.stages = [{ name: 'package', status: 'passed', evidence: { sha256: report.artifacts[0].sha256 } },
+    { name: 'loopback-environment', status: 'passed' }, { name: 'runtime', status: 'failed', error }];
+  return report;
+}
+add('kernel cannot start before installation', kernelFailure(), 'kernel-unusable');
+mutate('kernel entry point missing', report => { report.stages[2].error = report.error = `Error: Cannot find module '<WORK>/runtime/node_modules/@deepseek-ai/dsh/lib/bin.js'`; }, kernelFailure());
+mutate('kernel failure with another top-level error', report => { report.error = 'PRIVATE_ERROR'; }, kernelFailure());
+mutate('kernel failure with runtime evidence', report => { report.stages[2].evidence = { version: requested }; }, kernelFailure());
+mutate('kernel failure followed by installation', report => { report.stages.push({ name: 'installation', status: 'failed', error: report.error }); }, kernelFailure());
+mutate('kernel failure with drifted source', report => { report.sourceEnd.lockFingerprint = 'f'.repeat(64); }, kernelFailure());
+mutate('kernel failure without candidate digest', report => { delete report.artifacts[0].sha256; }, kernelFailure());
+mutate('kernel failure claiming a pass', report => { report.status = 'passed'; }, kernelFailure());
+mutate('kernel failure with another candidate version', report => { report.artifacts[0].version = '9.9.9'; }, kernelFailure());
 mutate('missing stages', report => { delete report.stages; });
 mutate('malformed stages', report => { report.stages = {}; });
 mutate('missing package verification', report => { report.stages.shift(); });
@@ -161,7 +180,7 @@ try {
   }
   for (const item of cases) {
     const { child, result } = cli(item.report);
-    assert.equal(child.status, ['candidate-passed', 'not-declared'].includes(item.status) ? 0 : 1, item.name + ': CLI exit');
+    assert.equal(child.status, ['candidate-passed', 'not-declared', 'kernel-unusable'].includes(item.status) ? 0 : 1, item.name + ': CLI exit');
     assert.equal(result?.status, item.status, item.name + ': persisted classification');
     assert.equal(result.declaredSupported, false); assert.equal(result.dsh, requested);
     assert.equal(child.stdout.trim(), result.summary, item.name + ': public summary');
@@ -169,6 +188,7 @@ try {
     assert(!JSON.stringify(result).includes(fixture), item.name + ': private paths');
     if (item.status === 'not-declared') { assert.equal(result.behavior, 'not-run'); assert.match(result.summary, /behavior was not run/); }
     else if (item.status === 'candidate-passed') { assert.equal(result.behavior, 'passed'); assert.match(result.summary, /behavior passed/); }
+    else if (item.status === 'kernel-unusable') { assert.equal(result.behavior, 'not-run'); assert.match(result.summary, /kernel could not start/); }
     else { assert.equal(result.behavior, 'not-validated'); assert.match(result.summary, /probe failed/); }
   }
   for (const mode of ['tamper', 'remove']) {
@@ -189,6 +209,14 @@ try {
   assert.throws(() => npmRuntimeInfo(entry, '9.9.9'));
   fs.writeFileSync(path.join(acp, 'package.json'), JSON.stringify({ name: '@deepseek-ai/dsh-acp', version: 'unknown' }));
   assert.throws(() => npmRuntimeInfo(entry, requested), /ACP/);
+
+  const acpApp = path.join(runtime, 'node_modules/@deepseek-ai/dsh-acp-app');
+  const nestedAcp = path.join(acpApp, 'node_modules/@deepseek-ai/dsh-acp');
+  fs.mkdirSync(nestedAcp, { recursive: true });
+  fs.writeFileSync(path.join(runtime, 'package.json'), JSON.stringify({ name: '@deepseek-ai/dsh', version: requested, dependencies: { '@deepseek-ai/dsh-acp-app': '0.4.0-rc.2' } }));
+  fs.writeFileSync(path.join(acpApp, 'package.json'), JSON.stringify({ name: '@deepseek-ai/dsh-acp-app', exports: { './package.json': './package.json' } }));
+  fs.writeFileSync(path.join(nestedAcp, 'package.json'), JSON.stringify({ name: '@deepseek-ai/dsh-acp', version: '0.4.0-rc.2' }));
+  assert.deepEqual(npmRuntimeInfo(entry, requested), { acpVersion: '0.4.0-rc.2' });
 } finally {
   require('../run-resources.cjs').plainParents(fixture); fs.rmSync(fixture, { recursive: true, force: true });
 }

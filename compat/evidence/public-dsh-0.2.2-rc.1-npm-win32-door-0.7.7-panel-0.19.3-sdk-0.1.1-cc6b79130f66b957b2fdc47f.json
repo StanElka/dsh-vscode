@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "status": "passed",
+  "platform": "win32",
+  "source": {
+    "commit": "8188aa8c492288eac6cad5bb55ec2f029cce9290",
+    "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+    "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+    "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86"
+  },
+  "sourceStart": {
+    "commit": "8188aa8c492288eac6cad5bb55ec2f029cce9290",
+    "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+    "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+    "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86"
+  },
+  "sourceEnd": {
+    "commit": "8188aa8c492288eac6cad5bb55ec2f029cce9290",
+    "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+    "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+    "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86"
+  },
+  "packages": {
+    "panel": "0.19.3",
+    "door": "0.7.7",
+    "sdk": "0.1.1"
+  },
+  "runtime": {
+    "version": "0.2.2-rc.1",
+    "acpVersion": "0.2.2-rc.1",
+    "distribution": "npm"
+  },
+  "stages": [
+    {
+      "name": "package",
+      "status": "passed"
+    },
+    {
+      "name": "loopback-environment",
+      "status": "passed"
+    },
+    {
+      "name": "runtime",
+      "status": "passed"
+    },
+    {
+      "name": "installation",
+      "status": "passed"
+    },
+    {
+      "name": "startup",
+      "status": "passed"
+    },
+    {
+      "name": "handshake",
+      "status": "passed"
+    },
+    {
+      "name": "status",
+      "status": "passed"
+    },
+    {
+      "name": "session",
+      "status": "passed"
+    },
+    {
+      "name": "text-generation",
+      "status": "passed"
+    },
+    {
+      "name": "model-switch",
+      "status": "passed"
+    },
+    {
+      "name": "preset-switch",
+      "status": "passed"
+    },
+    {
+      "name": "stream",
+      "status": "passed"
+    },
+    {
+      "name": "permissions",
+      "status": "passed"
+    },
+    {
+      "name": "tools",
+      "status": "passed"
+    },
+    {
+      "name": "permission-request",
+      "status": "passed"
+    },
+    {
+      "name": "permission-cancel",
+      "status": "passed"
+    },
+    {
+      "name": "history",
+      "status": "passed"
+    },
+    {
+      "name": "editor-context-snapshot",
+      "status": "passed"
+    },
+    {
+      "name": "resume",
+      "status": "passed"
+    },
+    {
+      "name": "cancel",
+      "status": "passed"
+    },
+    {
+      "name": "cleanup",
+      "status": "passed"
+    }
+  ],
+  "checks": [],
+  "artifacts": [
+    {
+      "kind": "tgz",
+      "sha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb"
+    }
+  ]
+}

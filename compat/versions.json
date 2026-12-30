@@ -1,14 +1,19 @@
 {
   "schemaVersion": 2,
   "currentRelease": {
-    "status": "passed",
+    "status": "pending",
     "panel": "0.19.3",
-    "door": "0.7.3",
+    "door": "0.7.8",
     "sdk": "0.1.1",
     "evidence": [
-      "compat/evidence/public-dsh-0.2.2-rc.3-desktop-win32-door-0.7.3-panel-0.19.3-sdk-0.1.1-fad816cf1f6b81cb9236eae7.json",
-      "compat/evidence/public-dsh-0.2.2-rc.3-npm-win32-door-0.7.3-panel-0.19.3-sdk-0.1.1-32d291bed10540061a972ca2.json",
-      "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.3-panel-0.19.3-sdk-0.1.1-e1f223a99d4f00fb98f7c1bc.json"
+      "compat/evidence/public-dsh-0.4.0-rc.2-desktop-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-46b08ee98f6aae893880aeb2.json",
+      "compat/evidence/public-dsh-0.4.0-rc.1-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-cfefe30a1ee240ee45abc305.json",
+      "compat/evidence/public-dsh-0.3.0-rc.5-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-53af7b78458eb84ddbe02f84.json",
+      "compat/evidence/public-dsh-0.3.0-rc.4-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-ca31cd8bb06033e492224ea2.json",
+      "compat/evidence/public-dsh-0.2.2-rc.5-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-7f041c590ad45c0fb02c1cb8.json",
+      "compat/evidence/public-dsh-0.4.0-rc.2-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-e87c47c3f66e9191bf13b552.json",
+      "compat/evidence/public-dsh-0.2.2-rc.3-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-cf1f04e76e0f980988add8fe.json",
+      "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-64effd42fa6f89292ce74f75.json"
     ]
   },
   "platform": "win32",
@@ -87,6 +92,558 @@
       "tgzSha256": "56b43263752d90a84fe857b6a26a8c7149b318870ff004aedaab50ad66aa0d1a",
       "evidence": [
         "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.3-panel-0.19.3-sdk-0.1.1-e1f223a99d4f00fb98f7c1bc.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.5",
+      "distribution": "desktop",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.4",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.5",
+      "testedAt": "2026-11-21T07:26:39.493Z",
+      "fingerprint": "decfea953d2c9b88f7f09765ffa16545aae2045a4bd022eb16a60c47f23f71ef",
+      "toolFingerprint": "f8fc832c49a30da52a2024a35cbffb9ad71f512c817020837d33bb1144ac89ec",
+      "lockFingerprint": "d71895ae57a50111fcd6f6d5c1ff6e1f0670c0c0dde563d26a4724e854a96606",
+      "tgzSha256": "539e2cb16c072dd2b940ea42ae907419ab6b4514063ed5a8b077eea562bedae7",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.5-desktop-win32-door-0.7.4-panel-0.19.3-sdk-0.1.1-e5b99a12096b3b51617ee37b.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.4",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.5",
+      "testedAt": "2026-11-21T07:27:40.173Z",
+      "fingerprint": "decfea953d2c9b88f7f09765ffa16545aae2045a4bd022eb16a60c47f23f71ef",
+      "toolFingerprint": "f8fc832c49a30da52a2024a35cbffb9ad71f512c817020837d33bb1144ac89ec",
+      "lockFingerprint": "d71895ae57a50111fcd6f6d5c1ff6e1f0670c0c0dde563d26a4724e854a96606",
+      "tgzSha256": "539e2cb16c072dd2b940ea42ae907419ab6b4514063ed5a8b077eea562bedae7",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.5-npm-win32-door-0.7.4-panel-0.19.3-sdk-0.1.1-78cce04bc1898cb6f7c0cb82.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "npm",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "desktop",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.5",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.4",
+      "testedAt": "2026-12-19T08:30:31.676Z",
+      "fingerprint": "fc1b784f671769a1c2d0d2fbd322e7fb58282b2459f9234b33fc5b762c879594",
+      "toolFingerprint": "65856e8a2a50507064d33802cd1da6a3f0c52d0a3d12917f62b3251a17705946",
+      "lockFingerprint": "24abf67ac3cf115543a924857619c00b680c3d29d4abcba8253933749182cbf7",
+      "tgzSha256": "25ec7271e6797e8d6f27699833716e14911d9c104f3b4a47604ff0e9a35840a5",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.4-npm-win32-door-0.7.5-panel-0.19.3-sdk-0.1.1-19b4f34457dea98aa42a3bb0.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "desktop",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.5",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.4",
+      "testedAt": "2026-12-19T08:30:39.255Z",
+      "fingerprint": "fc1b784f671769a1c2d0d2fbd322e7fb58282b2459f9234b33fc5b762c879594",
+      "toolFingerprint": "65856e8a2a50507064d33802cd1da6a3f0c52d0a3d12917f62b3251a17705946",
+      "lockFingerprint": "24abf67ac3cf115543a924857619c00b680c3d29d4abcba8253933749182cbf7",
+      "tgzSha256": "25ec7271e6797e8d6f27699833716e14911d9c104f3b4a47604ff0e9a35840a5",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.4-desktop-win32-door-0.7.5-panel-0.19.3-sdk-0.1.1-957252741273c528868c3c23.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.5",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.5",
+      "testedAt": "2026-12-19T08:31:12.100Z",
+      "fingerprint": "fc1b784f671769a1c2d0d2fbd322e7fb58282b2459f9234b33fc5b762c879594",
+      "toolFingerprint": "65856e8a2a50507064d33802cd1da6a3f0c52d0a3d12917f62b3251a17705946",
+      "lockFingerprint": "24abf67ac3cf115543a924857619c00b680c3d29d4abcba8253933749182cbf7",
+      "tgzSha256": "25ec7271e6797e8d6f27699833716e14911d9c104f3b4a47604ff0e9a35840a5",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.5-npm-win32-door-0.7.5-panel-0.19.3-sdk-0.1.1-146f13829fa968e47e96e796.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.3",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.5",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.3",
+      "testedAt": "2026-12-19T08:32:25.785Z",
+      "fingerprint": "fc1b784f671769a1c2d0d2fbd322e7fb58282b2459f9234b33fc5b762c879594",
+      "toolFingerprint": "65856e8a2a50507064d33802cd1da6a3f0c52d0a3d12917f62b3251a17705946",
+      "lockFingerprint": "24abf67ac3cf115543a924857619c00b680c3d29d4abcba8253933749182cbf7",
+      "tgzSha256": "25ec7271e6797e8d6f27699833716e14911d9c104f3b4a47604ff0e9a35840a5",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.3-npm-win32-door-0.7.5-panel-0.19.3-sdk-0.1.1-df8c49c1a47d9b07435371c8.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.1",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.5",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.1",
+      "testedAt": "2026-12-19T08:32:44.908Z",
+      "fingerprint": "fc1b784f671769a1c2d0d2fbd322e7fb58282b2459f9234b33fc5b762c879594",
+      "toolFingerprint": "65856e8a2a50507064d33802cd1da6a3f0c52d0a3d12917f62b3251a17705946",
+      "lockFingerprint": "24abf67ac3cf115543a924857619c00b680c3d29d4abcba8253933749182cbf7",
+      "tgzSha256": "25ec7271e6797e8d6f27699833716e14911d9c104f3b4a47604ff0e9a35840a5",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.5-panel-0.19.3-sdk-0.1.1-4893137bee9664f9eb185b1f.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "distribution": "npm",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "distribution": "desktop",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "distribution": "desktop",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.6",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.5",
+      "testedAt": "2026-12-26T13:17:32.763Z",
+      "fingerprint": "b0ec06413e781155b1d8d38df260ff0925d09345e2f882bc37a2f3c73782ab7c",
+      "toolFingerprint": "9bd228a370326e93480cd38f8375d708417e19929aecb3261c27af47eb874b25",
+      "lockFingerprint": "3e33ddfabb6aab91808e9a4e95992ac3286c8de9106adf7d6c371cc1d17e6b9d",
+      "tgzSha256": "e86a10cac683763305e9c3e542dc993fe71be91839955163e4d15d0cb4ac6544",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.5-desktop-win32-door-0.7.6-panel-0.19.3-sdk-0.1.1-ae6cd100e8d76e691b127226.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.6",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.5",
+      "testedAt": "2026-12-26T13:25:09.400Z",
+      "fingerprint": "b0ec06413e781155b1d8d38df260ff0925d09345e2f882bc37a2f3c73782ab7c",
+      "toolFingerprint": "9bd228a370326e93480cd38f8375d708417e19929aecb3261c27af47eb874b25",
+      "lockFingerprint": "3e33ddfabb6aab91808e9a4e95992ac3286c8de9106adf7d6c371cc1d17e6b9d",
+      "tgzSha256": "e86a10cac683763305e9c3e542dc993fe71be91839955163e4d15d0cb4ac6544",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.5-npm-win32-door-0.7.6-panel-0.19.3-sdk-0.1.1-3fb75bd797dd2add7270d9db.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.6",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.5",
+      "testedAt": "2026-12-26T13:40:09.028Z",
+      "fingerprint": "b0ec06413e781155b1d8d38df260ff0925d09345e2f882bc37a2f3c73782ab7c",
+      "toolFingerprint": "9bd228a370326e93480cd38f8375d708417e19929aecb3261c27af47eb874b25",
+      "lockFingerprint": "3e33ddfabb6aab91808e9a4e95992ac3286c8de9106adf7d6c371cc1d17e6b9d",
+      "tgzSha256": "e86a10cac683763305e9c3e542dc993fe71be91839955163e4d15d0cb4ac6544",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.5-npm-win32-door-0.7.6-panel-0.19.3-sdk-0.1.1-06146f88d87d35b18bc211cc.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.6",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.4",
+      "testedAt": "2026-12-26T13:46:53.664Z",
+      "fingerprint": "b0ec06413e781155b1d8d38df260ff0925d09345e2f882bc37a2f3c73782ab7c",
+      "toolFingerprint": "9bd228a370326e93480cd38f8375d708417e19929aecb3261c27af47eb874b25",
+      "lockFingerprint": "3e33ddfabb6aab91808e9a4e95992ac3286c8de9106adf7d6c371cc1d17e6b9d",
+      "tgzSha256": "e86a10cac683763305e9c3e542dc993fe71be91839955163e4d15d0cb4ac6544",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.4-npm-win32-door-0.7.6-panel-0.19.3-sdk-0.1.1-03ea41e8f7b4819dda6f6c88.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.3",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.6",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.3",
+      "testedAt": "2026-12-26T14:06:59.025Z",
+      "fingerprint": "b0ec06413e781155b1d8d38df260ff0925d09345e2f882bc37a2f3c73782ab7c",
+      "toolFingerprint": "9bd228a370326e93480cd38f8375d708417e19929aecb3261c27af47eb874b25",
+      "lockFingerprint": "3e33ddfabb6aab91808e9a4e95992ac3286c8de9106adf7d6c371cc1d17e6b9d",
+      "tgzSha256": "e86a10cac683763305e9c3e542dc993fe71be91839955163e4d15d0cb4ac6544",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.3-npm-win32-door-0.7.6-panel-0.19.3-sdk-0.1.1-ce373da49609370d45cd3cc8.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.1",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.6",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.1",
+      "testedAt": "2026-12-26T14:40:19.027Z",
+      "fingerprint": "b0ec06413e781155b1d8d38df260ff0925d09345e2f882bc37a2f3c73782ab7c",
+      "toolFingerprint": "9bd228a370326e93480cd38f8375d708417e19929aecb3261c27af47eb874b25",
+      "lockFingerprint": "3e33ddfabb6aab91808e9a4e95992ac3286c8de9106adf7d6c371cc1d17e6b9d",
+      "tgzSha256": "e86a10cac683763305e9c3e542dc993fe71be91839955163e4d15d0cb4ac6544",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.6-panel-0.19.3-sdk-0.1.1-31e624c26bfbb8fe832a2991.json"
+      ]
+    },
+    {
+      "dsh": "0.4.0-rc.1",
+      "distribution": "npm",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.4.0-rc.1",
+      "distribution": "desktop",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.4.0-rc.1",
+      "distribution": "desktop",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.4.0-rc.1",
+      "testedAt": "2026-12-28T01:38:29.488Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.4.0-rc.1-desktop-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-28c6a17722465bbf48830f9e.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.5",
+      "testedAt": "2026-12-28T01:41:51.336Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.5-npm-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-512d6b5a990c7247efa1b158.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.4",
+      "testedAt": "2026-12-28T01:42:15.827Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.4-npm-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-e17524af0c2e2fc553445e66.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.3",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.3",
+      "testedAt": "2026-12-28T01:42:47.469Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.3-npm-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-68a47d3b9d96fde96ddc5905.json"
+      ]
+    },
+    {
+      "dsh": "0.4.0-rc.1",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.4.0-rc.1",
+      "testedAt": "2026-12-28T01:42:57.223Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.4.0-rc.1-npm-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-89cf7732f981125af5d06685.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.1",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.1",
+      "testedAt": "2026-12-28T01:43:16.618Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-cc6b79130f66b957b2fdc47f.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.7",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.5",
+      "testedAt": "2026-12-28T01:45:46.424Z",
+      "fingerprint": "619bd2bb5e5011f0b8360a9a88935a3936f9162129cc1a69f2d4afc65003671d",
+      "toolFingerprint": "73a76fe5ae3f09c49a1c54633f756079eceb8e43a717579cdb2a3fe921399c4d",
+      "lockFingerprint": "d176555cc91a37a66b5474c708db4e9ac2fad1971953617c2708684816ee6e86",
+      "tgzSha256": "bdd6ebae865221ef70a14795f3462bd65a3be31f802c1dca57029698e58d83cb",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.5-npm-win32-door-0.7.7-panel-0.19.3-sdk-0.1.1-21472dbd032adf82dc143514.json"
+      ]
+    },
+    {
+      "dsh": "0.4.0-rc.2",
+      "distribution": "npm",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.4.0-rc.2",
+      "distribution": "desktop",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "dsh": "0.4.0-rc.2",
+      "distribution": "desktop",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.4.0-rc.2",
+      "testedAt": "2026-12-30T09:35:16.481Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.4.0-rc.2-desktop-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-46b08ee98f6aae893880aeb2.json"
+      ]
+    },
+    {
+      "dsh": "0.4.0-rc.1",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.4.0-rc.1",
+      "testedAt": "2026-12-30T09:38:23.731Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.4.0-rc.1-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-cfefe30a1ee240ee45abc305.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.5",
+      "testedAt": "2026-12-30T09:38:48.511Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.5-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-53af7b78458eb84ddbe02f84.json"
+      ]
+    },
+    {
+      "dsh": "0.3.0-rc.4",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.3.0-rc.4",
+      "testedAt": "2026-12-30T09:39:13.844Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.3.0-rc.4-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-ca31cd8bb06033e492224ea2.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.5",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.5",
+      "testedAt": "2026-12-30T09:39:45.354Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.5-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-7f041c590ad45c0fb02c1cb8.json"
+      ]
+    },
+    {
+      "dsh": "0.4.0-rc.2",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.4.0-rc.2",
+      "testedAt": "2026-12-30T09:40:07.410Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.4.0-rc.2-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-e87c47c3f66e9191bf13b552.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.3",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.3",
+      "testedAt": "2026-12-30T09:40:19.956Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.3-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-cf1f04e76e0f980988add8fe.json"
+      ]
+    },
+    {
+      "dsh": "0.2.2-rc.1",
+      "distribution": "npm",
+      "platform": "win32",
+      "panel": "0.19.3",
+      "door": "0.7.8",
+      "sdk": "0.1.1",
+      "status": "passed",
+      "acp": "0.2.2-rc.1",
+      "testedAt": "2026-12-30T09:40:48.762Z",
+      "fingerprint": "85b0de5a8bd0cd4682177763908aa2d7ff5211a6bd7eba3d4ef2ed296d7a3b04",
+      "toolFingerprint": "3c8518d3ec341fe8b1ee20f635fb98d9e9ac24e0bd47e235493cbfee7521322d",
+      "lockFingerprint": "4ced8d2c2ccd07ef8fcb442a94ac3c7ff1e6e95548970c545f877c5ea3dbc096",
+      "tgzSha256": "da6067d0a4a334a90344811c20fcb806c3843e711a67552a1a1198a378f79400",
+      "evidence": [
+        "compat/evidence/public-dsh-0.2.2-rc.1-npm-win32-door-0.7.8-panel-0.19.3-sdk-0.1.1-64effd42fa6f89292ce74f75.json"
       ]
     }
   ],
