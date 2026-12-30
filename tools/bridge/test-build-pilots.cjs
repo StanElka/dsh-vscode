@@ -48,8 +48,9 @@ try {
     const pkg = JSON.parse(fs.readFileSync(path.join(packaged, 'package.json')));
     assert.equal(pkg.version, pilot.candidate);
     assert(fs.readFileSync(path.join(packaged, 'lib/index.js'), 'utf8').includes(`version: '${pkg.version}'`), 'Bridge provider must advertise the installed candidate version');
+    const declaredKernels = require('../compat/lib.cjs').versions().peerVersions;
     for (const [name, range] of Object.entries(pkg.peerDependencies || {})) if (name.startsWith('@deepseek-ai/dsh')) {
-      assert(require('semver').satisfies(require('../compat/lib.cjs').versions().peer, range), name + ' must accept the declared runtime');
+      for (const version of declaredKernels) assert(require('semver').satisfies(version, range), `${name} must accept the declared runtime ${version}`);
       assert(!require('semver').satisfies('0.2.1-rc.6', range), name + ' must not accept an unknown prerelease');
     }
   }

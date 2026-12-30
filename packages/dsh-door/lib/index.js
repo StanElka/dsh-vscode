@@ -51,7 +51,7 @@ import { createSessionQueryHistory } from './kernel/history.js';
 import { archiveSnapshot, registerHistorySession } from './kernel/history-archive.js';
 import { createPermissionHandler } from './kernel/permissions.js';
 import { handleTextGeneration, textGenerationSupported } from './kernel/text-generation.js';
-import { ACP_RUNTIME_VERSION, ACP_TARGET_VERSION } from './kernel/runtime.js';
+import { ACP_RUNTIME_VERSION, ACP_SUPPORTED_VERSIONS, acpVersionSupported } from './kernel/runtime.js';
 import { handleImageCapabilities, rememberImageProtocolRequest, closeImageCapabilityRequests, projectHistoryImages, handleHistoryImageRead } from './kernel/images.js';
 import { IdeBridge } from './bridge/runtime.js';
 import { createEndpoint } from './bridge/endpoint.js';
@@ -583,7 +583,12 @@ function isPresetLocked(error) {
  *   `DSH_ACP_DOOR_DIAG`）。不配置则完全不写入。
  */
 export function apply(ctx, config = {}) {
-  if (ACP_RUNTIME_VERSION !== ACP_TARGET_VERSION) throw new Error(`dsh-acp-door 需要 DSH ACP ${ACP_TARGET_VERSION}，请使用配套内核后重试。`);
+  if (!acpVersionSupported(ACP_RUNTIME_VERSION)) {
+    throw new Error(
+      `dsh-acp-door 需要 DSH ACP ${ACP_SUPPORTED_VERSIONS.join(' 或 ')}，当前为 ${ACP_RUNTIME_VERSION}，` +
+        '请升级内核或换用配套的接入点版本后重试。',
+    );
+  }
   registerCompanion(ctx);
   const { host, rejected: rejectedHost } = resolveDoorHost(config);
   const port = resolveDoorPort(config, process.env);

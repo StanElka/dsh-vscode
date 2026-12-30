@@ -11,7 +11,8 @@ const range = value => typeof value === 'string' ? value.trim().replace(/\s+/g, 
 function declarationRejection(error, report) {
   if (typeof error !== 'string') return false;
   const { door, peer } = report.packages, dsh = report.runtime.version;
-  if (semver.satisfies(report.runtime.acpVersion, peer)) return false;
+  const declared = String(report.packages.peer || '').split('||').map(part => part.trim()).filter(Boolean);
+  if (declared.includes(report.runtime.acpVersion)) return false;
   let valid = true, count = 0;
   let rest = error.replace(/\r\n/g, '\n').replace(/^\s*\[WARN\]\s*/gm, '');
   const message = /Plugin ([^\s]+) is incompatible with dsh ([^\s:]+):\s*(?:peerDependencies|requirements)\s*(\{[^{}]*\})\.\s+Running it may cause crashes or data loss\.\s+Update the plugin or install a plugin version compatible with this dsh runtime\.\s+To accept this risk explicitly, grant the exact-version exemption for ([^\s]+) on dsh ([^\s]+) with `dsh plugin allow-version` or the plugin manager, then retry the installation or restart dsh\.\s+Exact-version exemption: not active\./g;
@@ -44,10 +45,11 @@ function declarationRejection(error, report) {
   return valid && count > 0 && rest.split('\n').every(line => !line.trim() || line.trim() === dependency || line.trim() === accept || harmless.some(pattern => pattern.test(line.trim())));
 }
 
-function completeInputs(report, expected) {
+/** Report identity, source integrity and candidate binding shared by every verdict. */
+function reportIntegrity(report, expected) {
   if (report?.schemaVersion !== 2 || !['win32', 'linux', 'darwin'].includes(report.platform)) return false;
   const current = expected.packages || versions(), requested = expected.dsh || report.requested;
-  if (!semver.valid(requested) || report.requested !== requested || report.runtime?.version !== requested || report.runtime.distribution !== 'npm' || !semver.valid(report.runtime.acpVersion)) return false;
+  if (!semver.valid(requested) || report.requested !== requested) return false;
   if (['panel', 'door', 'sdk', 'peer'].some(key => !current[key] || report.packages?.[key] !== current[key])) return false;
   if (!Number.isFinite(Date.parse(report.time)) || !Number.isFinite(Date.parse(report.finishedAt)) || Date.parse(report.finishedAt) < Date.parse(report.time)) return false;
   if (FINGERPRINTS.some(key => !digest(report.sourceStart?.[key]) || report.sourceStart[key] !== report.sourceEnd?.[key] || report.sourceStart[key] !== report.source?.[key])) return false;
@@ -58,22 +60,50 @@ function completeInputs(report, expected) {
   const artifact = report.artifacts?.[0];
   if (!Array.isArray(report.artifacts) || report.artifacts.length !== 1 || artifact?.kind !== 'tgz' || artifact.name !== 'dsh-acp-door' || artifact.version !== current.door || !digest(artifact.sha256) || typeof artifact.file !== 'string' || !artifact.file) return false;
   if (expected.tgzSha256 && artifact.sha256 !== expected.tgzSha256 || expected.tgzFile && path.resolve(ROOT, artifact.file) !== expected.tgzFile) return false;
-  const evidence = name => report.stages.find(stage => stage.name === name)?.evidence;
+  return true;
+}
+
+function completeInputs(report, expected) {
+  if (!reportIntegrity(report, expected)) return false;
+  const current = expected.packages || versions(), requested = expected.dsh || report.requested;
+  if (report.runtime?.version !== requested || report.runtime.distribution !== 'npm' || !semver.valid(report.runtime.acpVersion)) return false;
+  const artifact = report.artifacts[0], evidence = name => report.stages.find(stage => stage.name === name)?.evidence;
   return evidence('package')?.sha256 === artifact.sha256 && evidence('runtime')?.version === requested
     && evidence('runtime')?.distribution === 'npm' && evidence('runtime')?.acpVersion === report.runtime.acpVersion;
+}
+
+/**
+ * A published kernel that cannot answer `--version` failed inside its own module
+ * graph before this project's artifact was installed, so the verdict says nothing
+ * about the plugin. Only that exact pre-install shape is exempted: the harness
+ * reached `dsh --version` (its own failure marker), no runtime identity or stage
+ * evidence was recorded, and nothing ran afterwards. A missing entry point, a
+ * later failure or a drifted source stays incompatible.
+ */
+function kernelUnusable(report, expected) {
+  if (!reportIntegrity(report, expected) || report.status !== 'failed' || report.stages.length !== BEFORE_INSTALL.length) return false;
+  const [packaged, loopback, runtime] = report.stages;
+  if (packaged.name !== 'package' || packaged.status !== 'passed' || packaged.error) return false;
+  if (loopback.name !== 'loopback-environment' || loopback.status !== 'passed' || loopback.error) return false;
+  return runtime.name === 'runtime' && runtime.status === 'failed' && !runtime.evidence
+    && typeof runtime.error === 'string' && runtime.error.includes('--version 失败：') && report.error === runtime.error;
 }
 
 function classifyProbe(report, declared = false, expected = {}) {
   if (declared || declaredVersion(expected.dsh || report?.requested)) throw new Error('Declared combinations belong to the required regression matrix');
   if (report?.status === 'acquisition-failed' || Array.isArray(report?.stages) && report.stages.some(stage => stage?.status === 'acquisition-failed')) return 'acquisition-failed';
+  if (kernelUnusable(report, expected)) return 'kernel-unusable';
   if (!completeInputs(report, expected)) return 'incompatible';
   const stages = report.stages, install = stages.find(stage => stage.name === 'installation');
   const names = [...REQUIRED, 'loopback-environment', 'text-generation'];
   const passed = stage => stage.status === 'passed' && !stage.error;
+  // The plugin must actually accept the kernel it was installed against; a pass
+  // with an ACP outside the verified declaration is not a candidate pass.
+  const verified = String(report.packages?.peer || '').split('||').map(part => part.trim()).filter(Boolean);
   if (report.status === 'passed' && !report.error && names.every(name => stages.some(stage => stage.name === name)) && stages.every(stage => names.includes(stage.name))
     && stages.every(stage => passed(stage) || stage.name === 'text-generation' && stage.required === false && stage.status === 'not-applicable' && !stage.error)
     && install.evidence?.installedVersion === report.packages.door
-    && semver.satisfies(report.runtime.acpVersion, report.packages.peer)
+    && verified.includes(report.runtime.acpVersion)
     && stages.find(stage => stage.name === 'status').evidence?.version === report.packages.door
     && stages.find(stage => stage.name === 'status').evidence?.runtime?.acpVersion === report.runtime.acpVersion) return 'candidate-passed';
   if (report.status !== 'failed' || stages.length !== BEFORE_INSTALL.length + 1 || !BEFORE_INSTALL.every((name, index) => stages[index].name === name && passed(stages[index]))
@@ -90,8 +120,9 @@ async function run(options) {
   let stable = false;
   try { stable = sha256(options.tgz) === expected.tgzSha256; } catch { /* Missing candidates remain failed. */ }
   const status = stable ? classifyProbe(report, false, expected) : 'incompatible';
-  const behavior = status === 'candidate-passed' ? 'passed' : status === 'not-declared' ? 'not-run' : 'not-validated';
+  const behavior = status === 'candidate-passed' ? 'passed' : ['not-declared', 'kernel-unusable'].includes(status) ? 'not-run' : 'not-validated';
   const explanation = status === 'not-declared' ? 'Installation declaration gate rejected the plugin; compatibility behavior was not run.'
+    : status === 'kernel-unusable' ? 'The published kernel could not start, so compatibility behavior was not run.'
     : status === 'candidate-passed' ? 'Compatibility behavior passed for this candidate.' : 'Compatibility behavior was not validated; the probe failed.';
   const publicInput = { ...report };
   for (const key of ['stages', 'checks', 'artifacts']) publicInput[key] = Array.isArray(report?.[key]) ? report[key].filter(item => item && typeof item === 'object') : [];
@@ -102,5 +133,5 @@ async function run(options) {
   console.log(result.summary);
   return result;
 }
-if (require.main === module) run(argsOf()).then(result => { process.exitCode = ['candidate-passed', 'not-declared'].includes(result.status) ? 0 : 1; }).catch(error => { console.error(error.message); process.exitCode = 1; });
+if (require.main === module) run(argsOf()).then(result => { process.exitCode = ['candidate-passed', 'not-declared', 'kernel-unusable'].includes(result.status) ? 0 : 1; }).catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { classifyProbe };

@@ -75,6 +75,13 @@ async function contextTests() {
   assert.equal(run.localAgent, child); assert.equal(run.result, result); await run.dispose(); assert.equal(disposed, 1);
   await assert.rejects(startReviewSubagent({ ...context, agents: { get() {} } }, request), /Agent 不可用/); assert.equal(disposed, 2);
   await assert.rejects(startReviewSubagent({ subagents: {} }, request), /启动接口/);
+  const modern = { ...context, subagents: { namesOf() {}, async startActivation(spec) {
+    assert.deepEqual(spec, { provider: 'spawn', label: 'review', signal, delivery: 'caller', parent,
+      prompt: request.prompt, agentOptions: request.agentOptions });
+    return { childId: 'child', result, dispose };
+  } } };
+  const modernRun = await startReviewSubagent(modern, request);
+  assert.equal(modernRun.localAgent, child); await modernRun.dispose(); assert.equal(disposed, 3);
   await contextTests();
-  console.log('PASS 审查子 Agent 的rc.3 activation、调用方接收及失败回收');
+  console.log('PASS 审查子 Agent 的嵌套与平铺 activation、调用方接收及失败回收');
 })().catch(error => { console.error(error); process.exitCode = 1; });

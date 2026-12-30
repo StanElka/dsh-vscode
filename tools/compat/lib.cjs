@@ -90,10 +90,13 @@ function sourceState() {
     lockFingerprint: fingerprintFiles(['package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml']) };
 }
 function versions() {
+  const peer = json(path.join(ROOT, 'packages/dsh-door/package.json')).peerDependencies['@deepseek-ai/dsh-acp'];
   return {
     panel: json(path.join(ROOT, 'packages/vscode-extension/package.json')).version,
     door: json(path.join(ROOT, 'packages/dsh-door/package.json')).version,
-    peer: json(path.join(ROOT, 'packages/dsh-door/package.json')).peerDependencies['@deepseek-ai/dsh-acp'],
+    peer,
+    // 声明是「已验收内核的枚举」，不是范围；逐版本判断用这个列表，不要把它当成一个版本号。
+    peerVersions: String(peer).split('||').map((part) => part.trim()).filter(Boolean),
     sdk: json(path.join(ROOT, 'packages/dsh-bridge-sdk/package.json')).version,
     vscode: json(path.join(ROOT, 'packages/vscode-extension/package.json')).engines.vscode,
   };

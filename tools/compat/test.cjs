@@ -29,8 +29,13 @@ async function bounded(promise, timeout = 45000) {
 function npmRun(args) { return locate.runDshSync({ command: 'npm', args, timeoutMs: 300000 }); }
 function npmRuntimeInfo(entry, requested) {
   const dsh = JSON.parse(fs.readFileSync(path.join(path.dirname(entry), '../package.json')));
-  const acp = JSON.parse(fs.readFileSync(createRequire(entry).resolve('@deepseek-ai/dsh-acp/package.json')));
   assert.equal(dsh.name, '@deepseek-ai/dsh'); assert.equal(dsh.version, requested);
+  const fromDsh = createRequire(fs.realpathSync(entry));
+  // DSH 0.3 loads ACP through dsh-acp-app. Resolve from that package so an unrelated hoisted ACP cannot supply its version.
+  const fromAcpHost = dsh.dependencies?.['@deepseek-ai/dsh-acp-app']
+    ? createRequire(fromDsh.resolve('@deepseek-ai/dsh-acp-app/package.json'))
+    : fromDsh;
+  const acp = JSON.parse(fs.readFileSync(fromAcpHost.resolve('@deepseek-ai/dsh-acp/package.json')));
   assert.equal(acp.name, '@deepseek-ai/dsh-acp'); assert(semver.valid(acp.version), '实际 ACP 包版本无效');
   return { acpVersion: acp.version };
 }
@@ -71,7 +76,8 @@ async function run(options) {
         resources.check();
         const runtimeDir = path.join(work, 'runtime');
         fs.mkdirSync(runtimeDir);
-        try { locate.runDshSync({ command: 'npm', timeoutMs: Math.min(300000, resources.remainingMs()), args: ['install', '--prefix', runtimeDir, '--registry=https://registry.npmjs.org', '--fetch-retries=0', '--fetch-timeout=20000', '--no-audit', '--no-fund', `@deepseek-ai/dsh@${options.dsh}`] }); }
+        // A cold Windows install of the npm release can exceed ten minutes on machines with slow disk scanning.
+        try { locate.runDshSync({ command: 'npm', timeoutMs: Math.min(1800000, resources.remainingMs()), args: ['install', '--prefix', runtimeDir, '--registry=https://registry.npmjs.org', '--fetch-retries=0', '--fetch-timeout=20000', '--no-audit', '--no-fund', `@deepseek-ai/dsh@${options.dsh}`] }); }
         catch (error) { error.kind = 'acquisition-failed'; throw error; }
         const entry = path.join(runtimeDir, 'node_modules/@deepseek-ai/dsh/lib/bin.js');
         runtime = { command: `${locate.quoteArg(process.execPath)} ${locate.quoteArg(entry)}`, distribution: 'npm', version: options.dsh, ...npmRuntimeInfo(entry, options.dsh) };
@@ -122,7 +128,7 @@ async function run(options) {
     await stage('status', async () => {
       const result = await client.doorStatus();
       assert.equal(result.version, report.packages.door);
-      assert(semver.satisfies(result.runtime?.acpVersion || '', report.packages.peer), '实际 ACP 包版本不在依赖声明中');
+      assert(versions().peerVersions.includes(result.runtime?.acpVersion), '实际 ACP 包版本不在依赖声明中');
       if (runtime.acp) assert.equal(result.runtime.acpVersion, runtime.acp, 'Desktop 状态与内置 ACP 不一致');
       if (runtime.acpVersion) assert.equal(result.runtime.acpVersion, runtime.acpVersion, '状态与运行时解析的 ACP 不一致');
       // npm 的旧发行物使用依赖范围；DSH 版本不一定等于实际解析的 ACP 版本。
@@ -138,7 +144,8 @@ async function run(options) {
     });
     const sessionId = session.sessionId;
     const directText = (await client.doorStatus()).capabilities?.textGeneration;
-    const directRequired = semver.satisfies(report.runtime.acpVersion, report.packages.peer);
+    // 声明是内核枚举：只有已验收的内核才必须提供直接文本能力。
+    const directRequired = versions().peerVersions.includes(report.runtime.acpVersion);
     const assertTextRequests = (requests, model) => {
       assert(requests.length > 0, '直接生成未到达模型服务');
       for (const request of requests) {
